@@ -1,0 +1,47 @@
+@use "../base/fonts" as fonts;
+@use "../abstracts/variables" as vars;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$space-md;
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: vars.$space-xs;
+
+    label {
+      font-weight: vars.$fw-medium-bold;
+
+      span {
+        color: fonts.$logo-font-color;
+      }
+    }
+
+    input,
+    textarea,
+    select {
+      padding: vars.$space-padding vars.$space-sm;
+      border: vars.$border-width solid vars.$color-border;
+      font-size: vars.$fs-standard;
+      width: vars.$full-width;
+      transition: border-color 0.25s ease;
+
+      &:focus {
+        border-color: vars.$color-light-text;
+        outline: none;
+      }
+    }
+
+    textarea {
+      min-height: vars.$textarea-min-height;
+      resize: vertical;
+    }
+  }
+
+  button {
+    width: fit-content;
+    padding: vars.$space-padding vars.$space-md;
+  }
+}

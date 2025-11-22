@@ -1,0 +1,200 @@
+@use "../base/fonts" as fonts;
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as *;
+
+.cart-page {
+  font-family: fonts.$logo-font-family;
+
+  .hero {
+    position: relative;
+    width: vars.$full-width;
+    height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    .hero-image-container {
+      position: relative;
+      width: vars.$full-width;
+      height: vars.$full-height;
+
+      .hero-image {
+        width: vars.$full-width;
+        height: vars.$full-height;
+        object-fit: vars.$image-cover;
+        filter: brightness(0.5);
+      }
+
+      .hero-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: vars.$color-white;
+
+        h1 {
+          font-size: vars.$fs-xxl;
+          font-weight: vars.$fw-bold;
+        }
+      }
+    }
+  }
+
+  .cart-content-wrapper {
+    width: vars.$container-width;
+    margin: vars.$space-max auto;
+    padding-bottom: vars.$space-lg;
+  }
+
+  .cart-container {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .cart-header-row,
+    .cart-item-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr 1fr 1fr 1fr;
+      align-items: center;
+      padding: vars.$space-xs 0;
+      border-bottom: vars.$border-width-md solid fonts.$logo-font-color;
+    }
+
+    .cart-header-row:first-child {
+      font-weight: vars.$fw-light-bold;
+      color: vars.$color-white;
+      background: vars.$color-extra-box;
+      border-bottom: 0;
+    }
+
+    .cart-header-row {
+      background-color: vars.$color-light-gray;
+      font-weight: vars.$fw-bold;
+      text-transform: uppercase;
+      justify-items: center;
+
+      .image-col {
+        justify-self: center;
+      }
+      .name-col {
+        justify-self: center;
+      }
+      .price-col,
+      .quantity-col,
+      .total-col,
+      .delete-col {
+        justify-self: center;
+      }
+    }
+
+    .cart-item-row {
+      .cart-col {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 vars.$space-xs;
+      }
+
+      .image-col img {
+        width: vars.$standard-img-size;
+        height: vars.$standard-img-size;
+        object-fit: vars.$image-cover;
+      }
+
+      .name-col {
+        justify-content: center;
+        font-weight: vars.$fw-medium-bold;
+      }
+
+      .price-col,
+      .total-col {
+        font-weight: vars.$fw-medium-bold;
+      }
+
+      .quantity-col {
+        @include qty-input;
+      }
+
+      .delete-col {
+        button {
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: fonts.$logo-font-color;
+          font-size: vars.$fs-md;
+        }
+      }
+    }
+
+    .empty-message {
+      padding: vars.$space-lg;
+      text-align: center;
+      font-size: vars.$fs-md;
+      color: vars.$color-secondary;
+    }
+  }
+
+  .cart-footer-row {
+    display: flex;
+    margin-top: vars.$space-xxl;
+    width: vars.$full-width;
+
+    .cart-footer-left,
+    .cart-footer-center,
+    .cart-footer-right {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .cart-footer-left {
+      flex: 0 0 40%;
+      gap: vars.$space-sm;
+    }
+
+    .cart-footer-center {
+      flex: 0 0 10%;
+    }
+
+    .cart-footer-right {
+      flex: 0 0 50%;
+      justify-content: flex-end;
+      .total-box {
+        width: vars.$full-width;
+        background-color: vars.$color-extra-box;
+        color: vars.$color-white;
+        padding: vars.$space-xl vars.$space-lg;
+        display: flex;
+        flex-direction: column;
+        gap: vars.$space-xs;
+        font-weight: vars.$fw-light-bold;
+
+        .total-row {
+          display: flex;
+          justify-content: space-between;
+          font-size: vars.$fs-standard;
+          padding: vars.$space-sm;
+          font-weight: vars.$fw-medium-bold;
+          border-bottom: vars.$border-width-md solid fonts.$logo-font-color;
+          &:last-of-type {
+            border-bottom: none;
+          }
+
+          &.total-value-row {
+            font-weight: vars.$fw-bold;
+            font-size: vars.$fs-base;
+          }
+        }
+
+        .checkout-btn {
+          margin-top: vars.$space-md;
+          width: 45%;
+          font-weight: vars.$fw-light-bold;
+          font-size: vars.$fs-standard;
+          align-self: flex-start;
+        }
+      }
+    }
+  }
+}

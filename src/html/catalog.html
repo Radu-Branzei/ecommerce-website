@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catalog</title>
+    <link rel="stylesheet" href="../dist/css/main.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/product.js" defer></script>
+    <script src="../js/catalog.js" defer></script>
+  </head>
+
+  <body>
+    <main class="catalog-page">
+      <div class="catalog-container">
+        <div class="catalog-left">
+          <div class="catalog-top-bar">
+            <p class="catalog-count"></p>
+
+            <div class="catalog-sort">
+              <select id="sortSelect">
+                <option value="default">Default Sorting</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="catalog-grid"></div>
+
+          <div class="catalog-pagination">
+            <button class="pagination-prev"></button>
+
+            <div class="pagination-pages"></div>
+
+            <button class="pagination-next"></button>
+          </div>
+        </div>
+
+        <div class="catalog-right"></div>
+      </div>
+    </main>
+  </body>
+</html>

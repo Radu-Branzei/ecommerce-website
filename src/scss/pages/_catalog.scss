@@ -1,0 +1,279 @@
+@use "../base/fonts" as fonts;
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as *;
+
+.catalog-page {
+  width: vars.$full-width;
+  padding: vars.$space-xxl 0;
+  font-family: fonts.$logo-font-family;
+
+  .catalog-container {
+    width: vars.$container-width;
+    margin: 0 auto;
+    display: flex;
+    gap: vars.$space-xl;
+  }
+
+  .catalog-left {
+    flex: 0 0 70%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .catalog-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: vars.$space-sm;
+
+    .catalog-count {
+      font-size: vars.$fs-standard;
+      color: vars.$color-secondary;
+    }
+
+    select {
+      #sortSelect {
+        pointer-events: auto;
+        user-select: none;
+      }
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+
+      padding: vars.$space-xxs vars.$space-lg vars.$space-xxs vars.$space-sm;
+      border: vars.$border-width solid vars.$color-border;
+      font-size: vars.$fs-standard;
+      background-color: vars.$color-bg;
+      cursor: pointer;
+
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M6 8l4 4 4-4'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right vars.$fs-xs center;
+      background-size: vars.$fs-sm;
+
+      &:focus {
+        outline: vars.$border-width-md solid rgba(0, 0, 0, 0.12);
+        outline-offset: vars.$border-width-md;
+      }
+
+      &::-ms-expand {
+        display: none;
+      }
+    }
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: vars.$space-md;
+  }
+
+  .catalog-pagination {
+    display: flex;
+    align-items: center;
+    margin-top: vars.$space-xl;
+    position: relative;
+    justify-content: space-between;
+
+    .pagination-prev,
+    .pagination-next {
+      padding: vars.$space-xs vars.$space-sm;
+      background: transparent;
+      border: vars.$border-width-md solid fonts.$logo-font-color;
+      color: vars.$color-text;
+      font-weight: vars.$fw-medium-bold;
+      cursor: pointer;
+      border-radius: vars.$border-radius-sm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: vars.$space-xs;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .pagination-prev {
+      justify-content: flex-start;
+    }
+
+    .pagination-next {
+      justify-content: flex-end;
+    }
+
+    .pagination-prev {
+      position: absolute;
+      left: 0;
+    }
+
+    .pagination-pages {
+      display: flex;
+      gap: vars.$space-xs;
+      margin: 0 auto;
+
+      .page {
+        padding: vars.$space-xs vars.$space-sm;
+        color: vars.$color-text;
+        cursor: pointer;
+        font-weight: vars.$fw-bold;
+
+        &.active {
+          background: fonts.$logo-font-color;
+          color: vars.$color-white;
+          border-radius: vars.$border-radius-sm;
+        }
+      }
+    }
+
+    .pagination-next {
+      position: absolute;
+      right: 0;
+    }
+  }
+
+  .catalog-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: vars.$space-sm;
+
+    .right-search {
+      width: vars.$full-width;
+
+      .search-wrapper {
+        position: relative;
+        width: vars.$full-width;
+
+        input {
+          width: vars.$full-width;
+          font-size: vars.$fs-standard;
+          border: vars.$border-width solid vars.$color-border;
+          padding: vars.$space-xxs vars.$space-lg vars.$space-xxs vars.$space-sm;
+          background-color: vars.$color-bg;
+        }
+
+        .search-icon {
+          position: absolute;
+          right: vars.$space-xs;
+          top: 50%;
+          transform: translateY(-50%);
+          font-size: vars.$fs-standard;
+          color: vars.$color-light-text;
+          pointer-events: none;
+        }
+      }
+    }
+
+    .right-title {
+      font-size: vars.$fs-md;
+      font-weight: vars.$fw-bold;
+      margin-bottom: vars.$space-xs;
+    }
+
+    .right-best-list {
+      display: flex;
+      flex-direction: column;
+      gap: vars.$space-md;
+
+      .best-item {
+        display: flex;
+        gap: vars.$space-sm;
+        align-items: stretch;
+
+        img {
+          width: vars.$standard-img-size;
+          height: vars.$standard-img-size;
+          object-fit: vars.$image-cover;
+        }
+
+        .best-info {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          flex: 1;
+
+          .name:hover {
+            cursor: pointer;
+          }
+
+          .bottom-info {
+            display: flex;
+            flex-direction: column;
+            gap: vars.$space-xxs;
+
+            .rating {
+              @include star-rating;
+            }
+
+            .price {
+              color: vars.$color-text;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.filter-modal {
+  font-family: fonts.$logo-font-family;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: vars.$full-width;
+  height: vars.$full-height;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+
+  .filter-box {
+    background: vars.$color-bg;
+    padding: vars.$space-xl;
+    width: 70%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: vars.$space-md;
+      margin-bottom: vars.$space-lg;
+      padding-bottom: vars.$space-lg;
+      border-bottom: vars.$border-width solid fonts.$logo-font-color;
+
+      .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: vars.$space-xs;
+
+        label {
+          font-weight: vars.$fw-medium-bold;
+        }
+
+        select {
+          @include custom-select($arrow-color: 666, $arrow-size: 1em);
+        }
+
+        .sales-checkbox {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          height: vars.$full-height;
+
+          input {
+            height: vars.$input-small-size;
+            width: vars.$input-small-size;
+          }
+
+          :hover {
+            cursor: pointer;
+          }
+        }
+      }
+    }
+
+    .filter-actions {
+      display: flex;
+      gap: vars.$space-sm;
+    }
+  }
+}

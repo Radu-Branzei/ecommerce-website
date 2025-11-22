@@ -7,10 +7,20 @@
     "url": "https://autocode.git.epam.com/campus_javascript/capstone-project/project-template.git"
   },
   "license": "ISC",
-  "author": "",
+  "author": "Brânzei Andrei-Radu",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "echo \"Dummy build script required for Autocode Compile\"",
+    "sass": "sass ./src/scss:./src/dist/css",
+    "sass:watch": "sass --watch ./src/scss:./src/dist/css",
+    "serve": "live-server ./src --port=5500 --open=index.html --watch=.",
+    "dev": "npm-run-all --parallel sass:watch serve"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "npm-run-all": "^4.1.5",
+    "sass": "^1.94.0"
   }
 }

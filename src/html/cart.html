@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cart</title>
+    <link rel="stylesheet" href="../dist/css/main.css" />
+    <script src="../js/main.js" defer></script>
+    <script src="../js/cart.js" defer></script>
+  </head>
+
+  <body>
+    <main class="cart-page">
+      <section class="cart-hero hero">
+        <div class="hero-image-container">
+          <img
+            src="../assets/images/my-cart-hero.jpg"
+            alt="Cart Hero"
+            class="hero-image"
+          />
+          <div class="hero-text">
+            <h1>My Cart</h1>
+          </div>
+        </div>
+      </section>
+      <div class="cart-content-wrapper">
+        <div class="cart-container">
+          <div class="cart-header-row">
+            <div class="cart-col image-col">IMAGE</div>
+            <div class="cart-col name-col">PRODUCT NAME</div>
+            <div class="cart-col price-col">PRICE</div>
+            <div class="cart-col quantity-col">QUANTITY</div>
+            <div class="cart-col total-col">TOTAL</div>
+            <div class="cart-col delete-col">DELETE</div>
+          </div>
+        </div>
+        <div class="cart-footer-row">
+          <div class="cart-footer-left">
+            <button class="btn btn-primary continue-shopping">
+              Continue Shopping
+            </button>
+            <button class="btn btn-primary clear-cart">
+              Clear Shopping Cart
+            </button>
+          </div>
+
+          <div class="cart-footer-center"></div>
+
+          <div class="cart-footer-right">
+            <div class="total-box">
+              <div class="total-row">
+                <span>Sub Total</span>
+                <span class="subtotal-value">$0.00</span>
+              </div>
+              <div class="total-row discount-row" style="display: none">
+                <span>Discount</span>
+                <span class="discount-value">-$0.00</span>
+              </div>
+              <div class="total-row">
+                <span>Shipping</span>
+                <span class="shipping-value">$30</span>
+              </div>
+              <div class="total-row total-value-row">
+                <span>Total</span>
+                <span class="total-value">$0.00</span>
+              </div>
+              <button class="btn btn-primary checkout-btn">Checkout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

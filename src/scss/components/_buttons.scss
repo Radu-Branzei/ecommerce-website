@@ -1,0 +1,23 @@
+@use "../base/fonts" as fonts;
+@use "sass:color";
+@use "../abstracts/variables" as vars;
+
+.btn {
+  padding: vars.$btn-padding-sm;
+  font-size: vars.$fs-standard;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: inline-block;
+  text-decoration: none;
+  font-family: fonts.$logo-font-family;
+}
+
+.btn-primary {
+  background-color: fonts.$logo-font-color;
+  color: vars.$color-white;
+
+  &:hover {
+    background-color: color.scale(fonts.$logo-font-color, $lightness: -8%);
+  }
+}

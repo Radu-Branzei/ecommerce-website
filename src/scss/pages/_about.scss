@@ -1,0 +1,281 @@
+@use "../components/buttons";
+@use "../components/forms";
+@use "../base/fonts" as fonts;
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as *;
+
+.about-page {
+  font-family: fonts.$logo-font-family;
+  padding-bottom: vars.$space-xxl;
+}
+
+.contact-page {
+  font-family: fonts.$logo-font-family;
+}
+
+.hero {
+  position: relative;
+  width: vars.$full-width;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  .hero-image-container {
+    position: relative;
+    @include fill;
+
+    .hero-image {
+      @include fill;
+      object-fit: vars.$image-cover;
+      filter: brightness(0.5);
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: vars.$color-white;
+
+      h1 {
+        font-size: vars.$fs-xxl;
+        font-weight: vars.$fw-bold;
+        margin-bottom: vars.$space-sm;
+      }
+
+      p {
+        font-size: vars.$fs-base;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    }
+  }
+}
+
+.features {
+  background-color: vars.$color-bg;
+  padding: vars.$space-xxl 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+
+  .container {
+    width: vars.$container-width;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: vars.$space-lg;
+  }
+
+  .feature {
+    flex: 1 1 20%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 30%;
+
+    img {
+      width: vars.$feature-img-size;
+      height: vars.$feature-img-size;
+      margin-bottom: vars.$space-md;
+    }
+
+    .feature-title {
+      font-size: vars.$fs-md;
+      font-weight: vars.$fw-bold;
+      margin-bottom: vars.$space-xs;
+    }
+
+    .feature-subtitle {
+      font-size: vars.$fs-sm;
+      color: vars.$color-secondary;
+    }
+  }
+}
+
+.about-new-arrival {
+  width: vars.$full-width;
+  padding: 0 0 vars.$space-xxl 0;
+  background-color: vars.$color-bg;
+
+  .container {
+    width: vars.$container-width;
+    margin: 0 auto;
+    display: flex;
+    gap: vars.$space-lg;
+    align-items: stretch;
+  }
+
+  .text-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    h2 {
+      font-size: vars.$fs-xl;
+      font-weight: vars.$fw-extra-bold;
+      margin-bottom: vars.$space-md;
+      color: vars.$color-text;
+    }
+
+    p {
+      font-size: vars.$fs-sm;
+      color: vars.$color-secondary;
+      line-height: vars.$standard-line-height;
+      margin-bottom: vars.$space-sm;
+    }
+
+    .view-all-models-btn {
+      @extend .btn;
+      @extend .btn-primary;
+      padding: vars.$btn-padding-sm;
+      margin-top: vars.$space-sm;
+      width: auto;
+      margin-top: auto;
+      align-self: flex-start;
+    }
+  }
+
+  .image-side {
+    flex: 1;
+
+    img {
+      width: vars.$full-width;
+      height: auto;
+      object-fit: vars.$image-cover;
+    }
+  }
+}
+
+.about-team {
+  width: vars.$full-width;
+  background-color: vars.$color-bg;
+  padding: vars.$space-xxl 0;
+
+  .container {
+    width: vars.$container-width;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-title {
+    font-size: vars.$fs-lg;
+    font-weight: vars.$fw-bold;
+    position: relative;
+    display: inline-block;
+    margin-bottom: vars.$space-xl;
+
+    &::after {
+      content: "";
+      display: block;
+      width: vars.$full-width;
+      height: vars.$border-width-md;
+      background-color: fonts.$logo-font-color;
+      margin: vars.$space-xs auto 0;
+      border-radius: vars.$border-width-md;
+    }
+  }
+
+  .team-members {
+    display: flex;
+    justify-content: space-between;
+    gap: vars.$space-lg;
+
+    .team-member {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      img {
+        width: vars.$full-width;
+        height: auto;
+        object-fit: vars.$image-cover;
+        margin-bottom: vars.$space-sm;
+      }
+
+      .name {
+        font-size: vars.$fs-base;
+        font-weight: vars.$fw-bold;
+        margin-bottom: vars.$space-xxs;
+      }
+
+      .position {
+        font-size: vars.$fs-sm;
+        color: vars.$color-secondary;
+      }
+    }
+  }
+}
+
+.contact-form-section {
+  width: vars.$full-width;
+  padding: 0 0 vars.$space-max 0;
+
+  .contact-form-container {
+    width: vars.$container-width;
+    margin: 0 auto;
+    display: flex;
+    align-items: stretch;
+    gap: vars.$space-xl;
+    height: vars.$full-height;
+  }
+
+  .contact-form-image {
+    flex: 0 40%;
+
+    img {
+      @include fill;
+      object-fit: vars.$image-cover;
+    }
+  }
+
+  .contact-form-content {
+    flex: 0 60%;
+    display: flex;
+    flex-direction: column;
+
+    h2 {
+      font-size: vars.$fs-xl;
+      font-weight: vars.$fw-bold;
+      margin-bottom: vars.$space-sm;
+    }
+
+    p {
+      font-size: vars.$fs-standard;
+      margin-bottom: vars.$space-lg;
+      color: vars.$color-light-text;
+      max-width: vars.$container-width;
+    }
+
+    .contact-form {
+      @extend .form;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      .form-submit-wrapper {
+        display: flex;
+        align-items: center;
+        gap: vars.$space-sm;
+
+        button {
+          margin: 0;
+        }
+
+        .form-message {
+          font-size: vars.$fs-standard;
+          color: vars.$color-error;
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+}
