@@ -24,7 +24,7 @@
       display: inline-block;
       width: vars.$icon-img-size;
       height: vars.$icon-img-size;
-      font-family: "Font Awesome 6 Brands";
+      font-family: "Font Awesome 6 Brands", sans-serif;
       font-weight: vars.$fw-normal;
       font-style: normal;
       font-size: vars.$fs-base;
@@ -48,7 +48,7 @@
 
     .right-icons a {
       text-decoration: none;
-      font-family: "Font Awesome 6 Free";
+      font-family: "Font Awesome 6 Free", sans-serif;
       font-weight: vars.$fw-normal;
       font-size: vars.$fs-site-icons;
       position: relative;
@@ -65,7 +65,6 @@
         align-items: center;
         justify-content: center;
         font-weight: vars.$fw-normal;
-        display: flex;
 
         background: white;
         color: fonts.$logo-font-color;
@@ -210,11 +209,10 @@
   left: 0;
   @include fill;
   background: rgba(0, 0, 0, 0.5);
-  display: flex;
+  display: none;
   justify-content: center;
   align-items: center;
   z-index: 2000;
-  display: none;
 
   .login-box {
     font-family: fonts.$logo-font-family;

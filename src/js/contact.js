@@ -19,21 +19,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     inputs.forEach((input) => {
       const value = input.value.trim();
+      const isEmail = input.type === "email";
+      const isInvalidEmail = isEmail && !emailRegex.test(value);
+      const isInvalidText = !isEmail && !value;
 
-      if (input.type === "email") {
-        if (!emailRegex.test(value)) {
-          input.style.border = "2px solid #b92770";
-          emailValid = false;
-        } else {
-          input.style.border = "1px solid #ccc";
-        }
+      if (isInvalidEmail) {
+        input.style.border = "2px solid #b92770";
+        emailValid = false;
+      } else if (isInvalidText) {
+        input.style.border = "2px solid #b92770";
+        isValid = false;
       } else {
-        if (!value) {
-          input.style.border = "2px solid #b92770";
-          isValid = false;
-        } else {
-          input.style.border = "1px solid #ccc";
-        }
+        input.style.border = "1px solid #ccc";
       }
     });
 

@@ -158,8 +158,8 @@ async function openProductPage(productId) {
   fetch("/assets/data.json")
     .then((res) => res.json())
     .then((data) => {
-      const matches = data.data.filter(
-        (item) => item.blocks && item.blocks.includes("You May Also Like")
+      const matches = data.data.filter((item) =>
+        item.blocks?.includes("You May Also Like")
       );
 
       const randomFour = matches.sort(() => Math.random() - 0.5).slice(0, 4);
@@ -207,6 +207,32 @@ async function openProductPage(productId) {
     console.log(itemQuantity);
     qtyInput.textContent = itemQuantity;
     addToCartBtn.dataset.qty = itemQuantity;
+  });
+}
+
+function updateStarsDisplay(stars, limit) {
+  stars.forEach((s, i) => {
+    s.textContent = i < limit ? "★" : "☆";
+    s.classList.toggle("filled", i < limit);
+  });
+}
+
+function setupStarRating(stars) {
+  let selectedRating = 0;
+
+  stars.forEach((star) => {
+    const val = parseInt(star.dataset.star, 10);
+
+    const handleMouseEnter = () => updateStarsDisplay(stars, val);
+    const handleClick = () => {
+      selectedRating = val;
+      updateStarsDisplay(stars, selectedRating);
+    };
+    const handleMouseLeave = () => updateStarsDisplay(stars, selectedRating);
+
+    star.addEventListener("mouseenter", handleMouseEnter);
+    star.addEventListener("click", handleClick);
+    star.addEventListener("mouseleave", handleMouseLeave);
   });
 }
 
@@ -317,36 +343,12 @@ function setupTabs() {
 
         let selectedRating = 0;
         const stars = document.querySelectorAll("#starRating span");
-
-        stars.forEach((star) => {
-          const val = parseInt(star.dataset.star);
-
-          star.addEventListener("mouseenter", () => {
-            stars.forEach((s, i) => {
-              s.textContent = i < val ? "★" : "☆";
-              s.classList.toggle("filled", i < val);
-            });
-          });
-
-          star.addEventListener("click", () => {
-            selectedRating = val;
-            stars.forEach((s, i) => {
-              s.textContent = i < selectedRating ? "★" : "☆";
-              s.classList.toggle("filled", i < selectedRating);
-            });
-          });
-
-          star.addEventListener("mouseleave", () => {
-            stars.forEach((s, i) => {
-              s.textContent = i < selectedRating ? "★" : "☆";
-              s.classList.toggle("filled", i < selectedRating);
-            });
-          });
-        });
+        const getSelectedRating = setupStarRating(stars);
 
         document
           .getElementById("sendReviewBtn")
           .addEventListener("click", () => {
+            const selectedRating = getSelectedRating();
             const text = document.getElementById("reviewText").value.trim();
             const name = document.getElementById("reviewName").value.trim();
             const email = document.getElementById("reviewEmail").value.trim();

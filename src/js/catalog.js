@@ -133,24 +133,28 @@ sortSelect.addEventListener("change", () => {
 
 function applyFilters() {
   console.log("filtered");
+
   filteredSuitcases = allSuitcases.filter((item) => {
     const sizeVal = filterSize.value;
-    if (sizeVal) {
-      if (!item.size) return false;
-
-      const sizes = item.size.split(/[, -]+/).map((s) => s.trim());
-      if (sizeVal !== item.size && !sizes.includes(sizeVal)) return false;
-    }
-
     const colorVal = filterColor.value;
-    if (colorVal && item.color !== colorVal) return false;
-
     const categoryVal = filterCategory.value;
-    if (categoryVal && item.category !== categoryVal) return false;
 
-    if (filterSales.checked && !item.salesStatus) return false;
+    const passesSize =
+      !sizeVal ||
+      (item.size &&
+        (sizeVal === item.size ||
+          item.size
+            .split(/[, -]+/)
+            .map((s) => s.trim())
+            .includes(sizeVal)));
 
-    return true;
+    const passesColor = !colorVal || item.color === colorVal;
+
+    const passesCategory = !categoryVal || item.category === categoryVal;
+
+    const passesSales = !filterSales.checked || item.salesStatus;
+
+    return passesSize && passesColor && passesCategory && passesSales;
   });
 
   applySorting();
@@ -372,14 +376,14 @@ function loadRightSideContent() {
     searchProduct(searchInput);
   });
 
-  const listContainer = right.querySelector(".right-best-list");
+  const listContainer = right?.querySelector(".right-best-list");
 
   const sets = allSuitcases.filter(
     (suit) =>
       suit.category && suit.category.toLowerCase().includes("luggage set")
   );
 
-  const randomFive = sets.sort(() => Math.random() - 0.5).slice(0, 5);
+  const randomFive = sets.toSorted(() => Math.random() - 0.5).slice(0, 5);
 
   randomFive.forEach((item) => {
     const div = document.createElement("div");

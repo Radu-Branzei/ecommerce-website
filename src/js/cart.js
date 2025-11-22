@@ -129,8 +129,8 @@ document.addEventListener("DOMContentLoaded", () => {
       discount = subtotal * 0.3;
       if (discountEl) discountEl.style.display = "flex";
       if (discountValueEl) discountValueEl.textContent = `-$${discount}`;
-    } else {
-      if (discountEl) discountEl.style.display = "none";
+    } else if (discountEl) {
+      discountEl.style.display = "none";
     }
 
     const total = subtotal + shipping - discount;

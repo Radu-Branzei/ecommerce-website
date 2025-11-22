@@ -241,6 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const passwordInput = document.getElementById("login-password");
     const emailError = document.getElementById("login-email-error");
     const passwordError = document.getElementById("login-password-error");
+    let scrollPosition = 0;
     profileIcon.addEventListener("click", () => {
       scrollPosition = window.scrollY;
       document.body.style.position = "fixed";
@@ -248,11 +249,6 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.style.left = "0";
       document.body.style.right = "0";
       modal.style.display = "flex";
-    });
-
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) {
-      }
     });
 
     const toggleIcon = document.querySelector(".toggle-password");
@@ -301,12 +297,10 @@ document.addEventListener("DOMContentLoaded", () => {
           } else {
             input.style.border = "1px solid #ccc";
           }
+        } else if (!value) {
+          input.style.border = "2px solid #b92770";
         } else {
-          if (!value) {
-            input.style.border = "2px solid #b92770";
-          } else {
-            input.style.border = "1px solid #ccc";
-          }
+          input.style.border = "1px solid #ccc";
         }
       });
 
