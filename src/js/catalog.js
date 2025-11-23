@@ -377,9 +377,8 @@ function loadRightSideContent() {
 
   const listContainer = right?.querySelector(".right-best-list");
 
-  const sets = allSuitcases.filter(
-    (suit) =>
-      suit.category && suit.category.toLowerCase().includes("luggage set")
+  const sets = allSuitcases.filter((suit) =>
+    suit.category?.toLowerCase().includes("luggage set")
   );
 
   const randomFive = sets.toSorted(() => Math.random() - 0.5).slice(0, 5);

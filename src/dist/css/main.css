@@ -1198,6 +1198,9 @@ p {
   height: 100px;
   object-fit: cover;
 }
+.catalog-page .catalog-right .right-best-list .best-item img:hover {
+  cursor: pointer;
+}
 .catalog-page .catalog-right .right-best-list .best-item .best-info {
   display: flex;
   flex-direction: column;

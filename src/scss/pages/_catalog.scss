@@ -176,6 +176,10 @@
           width: vars.$standard-img-size;
           height: vars.$standard-img-size;
           object-fit: vars.$image-cover;
+
+          &:hover {
+            cursor: pointer;
+          }
         }
 
         .best-info {

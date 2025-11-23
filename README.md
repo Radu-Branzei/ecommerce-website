@@ -8,7 +8,7 @@ To compile them once, you can run 'npm run sass'. To update the website in real 
 
 ## 1. Navigate to the Project Directory
 
-Make sure you are in the correct directory. **All** commands must be run from: '/fundamentals-project-template'
+Make sure you are in the correct directory. **All** commands must be run from: '/fundamentals-project-template'.
 
 ## 2. Install Dependencies
 

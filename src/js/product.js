@@ -224,6 +224,16 @@ function setupStarRating(stars) {
   });
 }
 
+function attachInputResetHandlers(inputs, msgEl) {
+  inputs.forEach((input) => {
+    input.addEventListener("input", () => {
+      input.style.border = "1px solid #ccc";
+      msgEl.textContent = "";
+      msgEl.style.display = "none";
+    });
+  });
+}
+
 function setupTabs(product) {
   const tabs = document.querySelectorAll(".tab-option");
   const content = document.getElementById("tab-content");
@@ -346,13 +356,7 @@ function setupTabs(product) {
 
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-            [textEl, nameEl, emailEl].forEach((input) => {
-              input.addEventListener("input", () => {
-                input.style.border = "1px solid #ccc";
-                msg.textContent = "";
-                msg.style.display = "none";
-              });
-            });
+            attachInputResetHandlers([textEl, nameEl, emailEl], msg);
 
             const textVal = textEl.value.trim();
             const nameVal = nameEl.value.trim();
