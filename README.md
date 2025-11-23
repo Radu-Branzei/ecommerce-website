@@ -26,9 +26,9 @@ After making sure all the dependencies are installed without errors, type 'npm r
 
 # Cross-browser Compatibility
 
-The project has been tested and works well across multiple browsers, although for conventionality I recommend using Google Chrome. To launch the project in a separate browser, modify the **serve** script in package.json "serve":
+The project has been tested and works well across multiple browsers, although for conventionality I recommend using Google Chrome. To launch the project in a separate browser, modify the **serve** script in package.json:
 
-"live-server ./src --port=5500 --open=index.html --watch=."
+"serve": "live-server ./src --port=5500 --open=index.html --watch=."
 
 **to**
 
