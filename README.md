@@ -12,7 +12,7 @@ Install all required dependencies by running:
 
 npm install
 
-# or
+**or**
 
 npm i
 
@@ -26,7 +26,7 @@ The project has been tested and works well across multiple browsers, although fo
 
 "live-server ./src --port=5500 --open=index.html --watch=."
 
-# to
+**to**
 
 "serve": "live-server ./src --port=5500 --open=index.html --watch=. --browser=yourdesiredbrowser"
 
