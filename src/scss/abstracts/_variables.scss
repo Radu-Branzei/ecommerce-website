@@ -14,6 +14,7 @@ $fs-standard: 1rem;
 $fs-sm: 0.9rem;
 $fs-footer: 0.8rem;
 $fs-xs: 0.75rem;
+$fs-xxs: 0.6rem;
 
 $fw-extra-bold: 900;
 $fw-bold: 700;
@@ -69,7 +70,9 @@ $btn-font-size: $fs-base;
 
 $checkbox-size: 18px;
 $cart-icon-size: 18px;
+$small-icon-size: 20px;
 $icon-img-size: 30px;
+$big-icon-size: 35px;
 $feature-img-size: 60px;
 $profile-img-size: 80px;
 $standard-img-size: 100px;
@@ -77,3 +80,8 @@ $standard-img-size: 100px;
 $textarea-min-height: 120px;
 
 $input-small-size: 20px;
+
+$mobile-breakpoint: 768px;
+$tablet-breakpoint: 1024px;
+
+$small-screen-width: 90%;

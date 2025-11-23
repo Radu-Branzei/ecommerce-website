@@ -327,112 +327,64 @@
   margin-top: 1rem;
 }
 
-@media (max-width: 1440px) {
-  .site-header .top-bar {
-    width: 75%;
-  }
-  .site-header .top-bar .logo {
-    gap: 0.8rem;
-  }
-  .site-header .top-bar .logo img {
-    width: 38px;
-  }
-  .site-header .top-bar .logo span {
-    font-size: 1.65rem;
-  }
-  .site-header .top-bar .left-icons a,
-  .site-header .top-bar .right-icons a {
-    width: 28px;
-    height: 28px;
-    font-size: 1.15rem;
-  }
-  .site-header .main-menu {
-    width: 75%;
-  }
-  .site-header .main-menu ul {
-    gap: 1.8rem;
-  }
-  .site-header .divider {
-    width: 75%;
-  }
-}
 @media (max-width: 1024px) {
   .site-header .top-bar {
-    width: 90%;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    padding: 1.25rem 0;
-  }
-  .site-header .top-bar .logo {
-    gap: 0.7rem;
-  }
-  .site-header .top-bar .logo span {
-    font-size: 1.5rem;
-  }
-  .site-header .top-bar .left-icons a,
-  .site-header .top-bar .right-icons a {
-    width: 26px;
-    height: 26px;
-    font-size: 1.1rem;
-  }
-  .site-header .main-menu {
-    width: 90%;
-  }
-  .site-header .main-menu ul {
-    justify-content: center;
-    gap: 1.5rem;
-  }
-  .site-header .divider {
-    width: 90%;
-  }
-}
-@media (max-width: 768px) {
-  .site-header .top-bar {
-    width: 95%;
-    flex-direction: column;
-    align-items: center;
     gap: 1rem;
     padding: 1rem 0;
   }
   .site-header .top-bar .logo span {
-    font-size: 1.4rem;
-    text-align: center;
+    font-size: 0.9rem;
   }
   .site-header .top-bar .left-icons,
   .site-header .top-bar .right-icons {
-    justify-content: center;
-    gap: 1rem;
-  }
-  .site-header .main-menu {
-    width: 95%;
+    gap: 0.5rem;
   }
   .site-header .main-menu ul {
     flex-wrap: wrap;
-    gap: 1rem;
     justify-content: center;
+    gap: 1.5rem;
+    margin-left: 0;
   }
-  .site-header .divider {
-    width: 95%;
+  .login-modal .login-box {
+    width: 60%;
+    padding: 2rem;
   }
 }
-@media (max-width: 480px) {
+@media (max-width: 768px) {
+  .site-header .top-bar {
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+  }
   .site-header .top-bar .logo img {
-    width: 32px;
+    width: 30px;
   }
   .site-header .top-bar .logo span {
-    font-size: 1.25rem;
+    font-size: 0.9rem;
   }
-  .site-header .top-bar .left-icons a,
+  .site-header .top-bar .left-icons a {
+    font-size: 0.9rem;
+    width: 20px;
+    height: 20px;
+  }
   .site-header .top-bar .right-icons a {
-    width: 24px;
-    height: 24px;
     font-size: 1rem;
+    width: 35px;
+    height: 35px;
   }
   .site-header .main-menu ul {
-    gap: 0.8rem;
+    align-items: center;
+    gap: 1.25rem;
+    margin-left: 0;
   }
-  .site-header .divider {
-    width: 100%;
+  .site-header .main-menu ul li a {
+    font-size: 0.75rem;
+  }
+  .site-header .main-menu ul li a .arrow {
+    display: none;
+  }
+  .login-modal .login-box {
+    width: 90%;
+    padding: 1.5rem 1.5rem;
   }
 }
 

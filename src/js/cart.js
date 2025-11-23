@@ -56,8 +56,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const totalPrice = item.price * item.quantity;
 
-      console.log(item);
-
       row.innerHTML = `
         <div class="cart-col image-col">
           <img class="product-image" src="${item.image}" alt="${item.name}" data-id="${item.id}"/>

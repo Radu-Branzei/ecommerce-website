@@ -207,3 +207,100 @@
     }
   }
 }
+
+@media (max-width: vars.$mobile-breakpoint) {
+  .cart-page {
+    .hero {
+      height: 20vh;
+
+      .hero-image-container {
+        .hero-text {
+          h1 {
+            font-size: vars.$fs-lg;
+          }
+        }
+      }
+    }
+
+    .cart-content-wrapper {
+      width: vars.$small-screen-width;
+      margin: vars.$space-lg auto;
+      padding-bottom: vars.$space-md;
+    }
+
+    .cart-container {
+      .cart-header-row,
+      .cart-item-row {
+        grid-template-columns: 0.8fr 1.5fr 0.8fr 0.8fr 0.8fr 0.8fr;
+        padding: vars.$space-xs 0;
+      }
+
+      .cart-header-row {
+        font-weight: vars.$fw-bold;
+        text-transform: uppercase;
+        font-size: vars.$fs-xxs;
+      }
+
+      .cart-item-row {
+        font-size: vars.$fs-xs;
+
+        .image-col img {
+          width: vars.$standard-img-size * 0.8;
+          height: vars.$standard-img-size * 0.8;
+        }
+
+        .name-col {
+          font-size: vars.$fs-xs;
+        }
+
+        .price-col,
+        .total-col {
+          font-size: vars.$fs-xs;
+        }
+
+        .quantity-col {
+          @include qty-input;
+          font-size: vars.$fs-xs;
+        }
+
+        .delete-col button {
+          font-size: vars.$fs-sm;
+        }
+      }
+
+      .empty-message {
+        font-size: vars.$fs-sm;
+        padding: vars.$space-md;
+      }
+    }
+
+    .cart-footer-row {
+      flex-direction: column;
+      gap: vars.$space-md;
+
+      .cart-footer-left,
+      .cart-footer-center,
+      .cart-footer-right {
+        width: vars.$full-width;
+        justify-content: center;
+      }
+
+      .cart-footer-right .total-box {
+        width: vars.$full-width;
+        padding: vars.$space-md;
+        font-size: vars.$fs-xs;
+
+        .total-row {
+          font-size: vars.$fs-sm;
+        }
+
+        .checkout-btn {
+          width: vars.$container-width;
+          font-size: vars.$fs-sm;
+          margin-top: vars.$space-sm;
+          align-self: center;
+        }
+      }
+    }
+  }
+}

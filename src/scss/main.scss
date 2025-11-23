@@ -447,3 +447,270 @@
     }
   }
 }
+
+@media (max-width: vars.$tablet-breakpoint) {
+  .home-hero {
+    padding: vars.$space-xxl 0 8rem 0;
+
+    .hero-content {
+      flex-direction: column;
+      align-items: center;
+      gap: vars.$space-lg;
+    }
+
+    .hero-text {
+      h1 {
+        font-size: vars.$fs-xxl;
+      }
+      p {
+        font-size: vars.$fs-standard;
+      }
+    }
+
+    .hero-image img {
+      display: none;
+    }
+  }
+
+  .home-card-section {
+    .card {
+      flex-direction: row;
+
+      .card-left,
+      .card-right {
+        flex: 1 1 100%;
+      }
+
+      .card-left .review-text {
+        .title {
+          font-size: vars.$fs-base;
+        }
+        p {
+          font-size: vars.$fs-standard;
+        }
+      }
+
+      .card-right {
+        .card-overlay {
+          max-width: vars.$small-screen-width;
+          left: 50%;
+          transform: translateX(-50%) translateY(-50%);
+          text-align: left;
+        }
+      }
+    }
+  }
+
+  .home-content {
+    .travel-suitcases {
+      .suitcase-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .suitcase-item .suitcase-info {
+        h3 {
+          font-size: vars.$fs-standard;
+        }
+        p {
+          font-size: vars.$fs-xs;
+        }
+      }
+    }
+  }
+
+  .customers-section .customer-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .site-banner .banner-content {
+    flex-direction: column;
+    text-align: center;
+    gap: vars.$space-md;
+  }
+}
+
+@media (max-width: vars.$mobile-breakpoint) {
+  .home-hero {
+    padding: vars.$space-lg 0 vars.$space-xxl 0;
+
+    .hero-content {
+      flex-direction: column;
+      align-items: center;
+      gap: vars.$space-md;
+    }
+
+    .hero-text {
+      text-align: center;
+
+      h1 {
+        max-width: vars.$full-width;
+        font-size: vars.$fs-md;
+      }
+
+      p {
+        font-size: vars.$fs-xs;
+      }
+    }
+
+    .hero-image img {
+      display: none;
+    }
+  }
+
+  .home-card-section {
+    .card {
+      flex-direction: column;
+
+      .card-left,
+      .card-right {
+        flex: 1 1 100%;
+      }
+
+      .card-left {
+        .review-text {
+          .title {
+            font-size: vars.$fs-base;
+          }
+
+          .subtitle {
+            font-size: vars.$fs-sm;
+          }
+        }
+
+        .profile-info {
+          .name {
+            font-size: vars.$fs-sm;
+          }
+          .position {
+            font-size: vars.$fs-xs;
+          }
+        }
+      }
+
+      .card-right {
+        .card-overlay {
+          max-width: vars.$small-screen-width;
+          left: 50%;
+          transform: translateX(-50%) translateY(-50%);
+          text-align: left;
+
+          .overlay-title {
+            font-size: vars.$fs-md;
+          }
+
+          .overlay-subtitle {
+            font-size: vars.$fs-sm;
+          }
+        }
+      }
+    }
+  }
+
+  .home-content {
+    padding: vars.$space-lg 0;
+
+    .travel-suitcases {
+      .section-title {
+        font-size: vars.$fs-md;
+      }
+      .section-subtitle {
+        font-size: vars.$fs-xs;
+        max-width: vars.$small-screen-width;
+      }
+
+      .suitcase-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .suitcase-item .suitcase-info {
+        h3 {
+          font-size: vars.$fs-subtitle;
+        }
+        p {
+          font-size: vars.$fs-sm;
+        }
+      }
+    }
+
+    .product-carousel {
+      padding: vars.$space-lg 0;
+
+      .section-header {
+        h2 {
+          font-size: vars.$fs-md;
+        }
+        p {
+          font-size: vars.$fs-xs;
+        }
+      }
+
+      .carousel-wrapper {
+        .carousel-track-container {
+          width: vars.$full-width;
+          overflow-x: auto;
+
+          .carousel-track {
+            display: flex;
+            gap: vars.$space-md;
+          }
+        }
+
+        .carousel-arrow {
+          font-size: vars.$fs-sm;
+        }
+      }
+    }
+  }
+
+  .customers-section {
+    padding: vars.$space-lg 0;
+
+    .section-header {
+      h2 {
+        font-size: vars.$fs-md;
+      }
+      p {
+        font-size: vars.$fs-xs;
+      }
+    }
+
+    .customer-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .customer-card {
+      p {
+        font-size: vars.$fs-xs;
+      }
+      h3 {
+        font-size: vars.$fs-sm;
+      }
+    }
+  }
+
+  .site-banner .banner-content {
+    flex-direction: column;
+    text-align: center;
+    gap: vars.$space-sm;
+
+    .banner-left {
+      h1 {
+        font-size: vars.$fs-md;
+      }
+      p {
+        font-size: vars.$fs-xs;
+      }
+    }
+
+    .banner-right {
+      h2 {
+        font-size: vars.$fs-md;
+      }
+      p {
+        font-size: vars.$fs-xs;
+      }
+      .get-offer-btn {
+        font-size: vars.$fs-sm;
+      }
+    }
+  }
+}

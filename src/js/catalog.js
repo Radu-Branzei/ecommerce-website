@@ -102,7 +102,6 @@ document.body.insertAdjacentHTML(
   `
 );
 
-const filterModal = document.getElementById("filterModal");
 const filterSize = document.getElementById("filterSize");
 const filterColor = document.getElementById("filterColor");
 const filterCategory = document.getElementById("filterCategory");

@@ -193,7 +193,6 @@ async function openProductPage(productId) {
 
   plusBtn.addEventListener("click", () => {
     itemQuantity = itemQuantity + 1;
-    console.log(itemQuantity);
     qtyInput.textContent = itemQuantity;
     addToCartBtn.dataset.qty = itemQuantity;
   });

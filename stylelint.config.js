@@ -1,0 +1,20 @@
+module.exports = {
+  extends: "stylelint-config-standard",
+  plugins: ["stylelint-scss"],
+  rules: {
+    "at-rule-no-unknown": null,
+    "scss/at-rule-no-unknown": true,
+    "rule-empty-line-before": null,
+    "declaration-empty-line-before": null,
+    "at-rule-empty-line-before": null,
+    "no-descending-specificity": null,
+    "media-query-no-invalid": null,
+    "alpha-value-notation": null,
+    "color-function-notation": null,
+    "color-function-alias-notation": null,
+    "property-no-vendor-prefix": null,
+    "value-keyword-case": null,
+    "selector-id-pattern": null,
+    "declaration-block-no-redundant-longhand-properties": null,
+  },
+};

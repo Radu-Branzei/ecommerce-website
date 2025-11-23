@@ -407,3 +407,234 @@
     }
   }
 }
+
+@media (max-width: vars.$tablet-breakpoint) {
+  .product-page {
+    padding: vars.$space-xl 0;
+
+    .product-details {
+      flex-direction: column;
+      gap: vars.$space-lg;
+
+      .product-image img {
+        width: vars.$full-width;
+        height: auto;
+      }
+
+      .product-info {
+        .product-name {
+          font-size: vars.$fs-md;
+        }
+
+        .product-rating .rating-value {
+          font-size: vars.$fs-standard;
+        }
+
+        .price {
+          font-size: vars.$fs-md;
+        }
+
+        .description {
+          font-size: vars.$fs-sm;
+        }
+
+        label,
+        select {
+          font-size: vars.$fs-sm;
+        }
+      }
+    }
+
+    .product-lower-row {
+      flex-direction: row;
+      gap: vars.$space-md;
+      height: auto;
+
+      .lower-left {
+        display: none;
+      }
+
+      .lower-right {
+        .purchase-row {
+          flex-direction: row;
+          gap: vars.$space-sm;
+        }
+
+        .payment-row {
+          flex-direction: row;
+          align-items: center;
+          gap: vars.$space-md;
+        }
+      }
+    }
+
+    .product-tabs {
+      .tabs-menu {
+        flex-wrap: wrap;
+        gap: vars.$space-lg;
+
+        .tab-option {
+          font-size: vars.$fs-base;
+        }
+      }
+
+      .tab-content {
+        font-size: vars.$fs-standard;
+      }
+    }
+
+    .reviews-section {
+      flex-direction: column;
+      flex-wrap: wrap;
+      gap: vars.$space-lg;
+
+      .reviews-left,
+      .reviews-right {
+        width: vars.$full-width;
+      }
+
+      .reviews-left h3,
+      .reviews-right h3 {
+        font-size: vars.$fs-subtitle;
+      }
+    }
+
+    .you-may-also-like {
+      .ymal-items {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  }
+}
+
+@media (max-width: vars.$mobile-breakpoint) {
+  .product-page {
+    padding: vars.$space-lg 0;
+
+    .product-details {
+      flex-direction: column;
+      gap: vars.$space-md;
+
+      .product-image img {
+        width: vars.$full-width;
+        height: auto;
+      }
+
+      .product-info {
+        .product-name {
+          font-size: vars.$fs-md;
+        }
+
+        .product-rating .rating-value {
+          font-size: vars.$fs-sm;
+        }
+
+        .price {
+          font-size: vars.$fs-sm;
+        }
+
+        .description {
+          font-size: vars.$fs-xs;
+        }
+
+        label,
+        select {
+          font-size: vars.$fs-xs;
+        }
+      }
+    }
+
+    .product-lower-row {
+      flex-direction: column;
+      height: auto;
+      gap: vars.$space-sm;
+
+      .lower-left {
+        display: none;
+      }
+
+      .lower-right {
+        width: vars.$full-width;
+
+        .purchase-row {
+          flex-direction: row;
+          gap: vars.$space-sm;
+        }
+
+        .payment-row {
+          flex-direction: row;
+          align-items: flex-start;
+          flex-wrap: wrap;
+          gap: vars.$space-sm;
+
+          span {
+            font-size: vars.$fs-sm;
+          }
+
+          .payment-logo {
+            height: vars.$space-sm;
+          }
+        }
+      }
+    }
+
+    .product-tabs {
+      .tabs-menu {
+        flex-direction: column;
+        gap: vars.$space-md;
+
+        .tab-option {
+          font-size: vars.$fs-sm;
+        }
+      }
+
+      .tab-content {
+        font-size: vars.$fs-xs;
+      }
+    }
+
+    .reviews-section {
+      flex-direction: column;
+
+      .reviews-left,
+      .reviews-right {
+        width: vars.$full-width;
+      }
+
+      .reviews-left .review-card .review-info .review-row-1 {
+        flex-direction: column;
+        align-items: flex-start;
+
+        .review-date {
+          margin-left: 0;
+        }
+        .review-stars {
+          margin-left: 0;
+        }
+      }
+
+      .reviews-left h3,
+      .reviews-right h3 {
+        font-size: vars.$fs-sm;
+      }
+
+      .review-textarea {
+        min-height: 8rem;
+      }
+
+      .reviews-right .review-input-row {
+        display: inline;
+
+        input {
+          margin-bottom: vars.$space-sm;
+        }
+      }
+    }
+
+    .you-may-also-like {
+      .ymal-items {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+}

@@ -35,3 +35,5 @@ The project has been tested and works well across multiple browsers, although fo
 "serve": "live-server ./src --port=5500 --open=index.html --watch=. --browser=yourdesiredbrowser"
 
 Where **yourdesiredbrowser** is replaced by the respective browser's code (firefox, chrome, msedge, safari, opera). Careful as it is case-sensitive.
+
+**Checklist score: 55 / 64**

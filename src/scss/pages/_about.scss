@@ -278,3 +278,166 @@
     }
   }
 }
+
+@media (max-width: vars.$tablet-breakpoint) {
+  .features {
+    padding: vars.$space-xxl 0;
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: vars.$space-xl;
+      text-align: center;
+    }
+
+    .feature {
+      flex: 0 0 calc(50% - vars.$space-xl);
+      max-width: calc(50% - vars.$space-xl);
+
+      img {
+        width: vars.$feature-img-size;
+        height: vars.$feature-img-size;
+      }
+
+      .feature-title {
+        font-size: vars.$fs-md;
+      }
+
+      .feature-subtitle {
+        font-size: vars.$fs-standard;
+      }
+    }
+  }
+}
+
+@media (max-width: vars.$mobile-breakpoint) {
+  .hero {
+    height: 45vh;
+
+    .hero-text {
+      h1 {
+        font-size: vars.$fs-lg;
+      }
+
+      p {
+        font-size: vars.$fs-sm;
+        max-width: vars.$small-screen-width;
+      }
+    }
+  }
+
+  .features {
+    padding: vars.$space-xl 0;
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: vars.$space-lg;
+      text-align: center;
+    }
+
+    .feature {
+      max-width: vars.$full-width;
+      flex: none;
+
+      img {
+        width: 50px;
+        height: 50px;
+      }
+
+      .feature-title {
+        font-size: vars.$fs-base;
+      }
+
+      .feature-subtitle {
+        font-size: vars.$fs-xs;
+      }
+    }
+  }
+
+  .about-new-arrival {
+    .container {
+      flex-direction: column;
+      gap: vars.$space-md;
+    }
+
+    .text-side {
+      h2 {
+        font-size: vars.$fs-lg;
+      }
+      p {
+        font-size: vars.$fs-sm;
+      }
+      .view-all-models-btn {
+        width: vars.$full-width;
+        text-align: center;
+      }
+    }
+
+    .image-side {
+      img {
+        width: vars.$full-width;
+      }
+    }
+  }
+
+  .about-team {
+    padding: vars.$space-xl 0;
+
+    .team-members {
+      flex-direction: column;
+      gap: vars.$space-xl;
+
+      .team-member img {
+        max-width: 250px;
+      }
+    }
+  }
+
+  .contact-form-section {
+    padding-bottom: vars.$space-xl;
+
+    .contact-form-container {
+      flex-direction: column;
+      gap: vars.$space-lg;
+      height: auto;
+    }
+
+    .contact-form-image {
+      flex: none;
+
+      img {
+        height: 250px;
+        object-fit: vars.$image-cover;
+      }
+    }
+
+    .contact-form-content {
+      h2 {
+        font-size: vars.$fs-lg;
+      }
+
+      p {
+        font-size: vars.$fs-sm;
+      }
+
+      .contact-form {
+        gap: vars.$space-md;
+
+        .form-submit-wrapper {
+          flex-direction: column;
+          align-items: stretch;
+
+          button {
+            width: vars.$full-width;
+          }
+
+          .form-message {
+            text-align: center;
+          }
+        }
+      }
+    }
+  }
+}
