@@ -39,67 +39,67 @@ async function loadSuitcases() {
 document.body.insertAdjacentHTML(
   "beforeend",
   `
-<div class="filter-modal" id="filterModal">
-  <div class="filter-box">
-    <div class="filter-grid">
+  <div class="filter-modal" id="filterModal">
+    <div class="filter-box">
+      <div class="filter-grid">
 
-      <div class="filter-group">
-        <label>Size</label>
-        <select id="filterSize">
-          <option value="" disabled selected hidden>Choose an option</option>
-          <option value="">Any</option>
-          <option value="S">S</option>
-          <option value="M">M</option>
-          <option value="L">L</option>
-          <option value="XL">XL</option>
-          <option value="S-L">S-L</option>
-          <option value="S, M, XL">S, M, XL</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label>Color</label>
-        <select id="filterColor">
-          <option value="" disabled selected hidden>Choose an option</option>
-          <option value="">Any</option>
-          <option value="black">Black</option>
-          <option value="blue">Blue</option>
-          <option value="red">Red</option>
-          <option value="green">Green</option>
-          <option value="yellow">Yellow</option>
-          <option value="grey">Grey</option>
-          <option value="pink">Pink</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label>Category</label>
-        <select id="filterCategory">
-          <option value="" disabled selected hidden>Choose an option</option>
-          <option value="">Any</option>
-          <option value="carry-ons">Carry-Ons</option>
-          <option value="suitcases">Suitcases</option>
-          <option value="luggage sets">Luggage Sets</option>
-          <option value="kids' luggage">Kids' Luggage</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label>Sales</label>
-        <div class="sales-checkbox">
-          <input type="checkbox" id="filterSales">
+        <div class="filter-group">
+          <label>Size</label>
+          <select id="filterSize">
+            <option value="" disabled selected hidden>Choose an option</option>
+            <option value="">Any</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="S-L">S-L</option>
+            <option value="S, M, XL">S, M, XL</option>
+          </select>
         </div>
+
+        <div class="filter-group">
+          <label>Color</label>
+          <select id="filterColor">
+            <option value="" disabled selected hidden>Choose an option</option>
+            <option value="">Any</option>
+            <option value="black">Black</option>
+            <option value="blue">Blue</option>
+            <option value="red">Red</option>
+            <option value="green">Green</option>
+            <option value="yellow">Yellow</option>
+            <option value="grey">Grey</option>
+            <option value="pink">Pink</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Category</label>
+          <select id="filterCategory">
+            <option value="" disabled selected hidden>Choose an option</option>
+            <option value="">Any</option>
+            <option value="carry-ons">Carry-Ons</option>
+            <option value="suitcases">Suitcases</option>
+            <option value="luggage sets">Luggage Sets</option>
+            <option value="kids' luggage">Kids' Luggage</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Sales</label>
+          <div class="sales-checkbox">
+            <input type="checkbox" id="filterSales">
+          </div>
+        </div>
+
       </div>
 
-    </div>
-
-    <div class="filter-actions">
-      <button id="clearFiltersBtn" class="btn btn-primary filter-btn clear">Clear Filters</button>
-      <button id="closeFiltersBtn" class="btn btn-primary filter-btn close">Hide Filters</button>
+      <div class="filter-actions">
+        <button id="clearFiltersBtn" class="btn btn-primary filter-btn clear">Clear Filters</button>
+        <button id="closeFiltersBtn" class="btn btn-primary filter-btn close">Hide Filters</button>
+      </div>
     </div>
   </div>
-</div>
-`
+  `
 );
 
 const filterModal = document.getElementById("filterModal");
@@ -132,8 +132,6 @@ sortSelect.addEventListener("change", () => {
 });
 
 function applyFilters() {
-  console.log("filtered");
-
   filteredSuitcases = allSuitcases.filter((item) => {
     const sizeVal = filterSize.value;
     const colorVal = filterColor.value;
@@ -149,9 +147,7 @@ function applyFilters() {
             .includes(sizeVal)));
 
     const passesColor = !colorVal || item.color === colorVal;
-
     const passesCategory = !categoryVal || item.category === categoryVal;
-
     const passesSales = !filterSales.checked || item.salesStatus;
 
     return passesSize && passesColor && passesCategory && passesSales;
@@ -211,7 +207,9 @@ function renderPage() {
 
     card.innerHTML = `
       ${product.salesStatus ? `<div class="sale-label">SALE</div>` : ""}
-      <img src="${product.imageUrl}" alt="${product.name}">
+      <img class="product-image" src="${product.imageUrl}" alt="${
+      product.name
+    }" data-id="${product.id}">
       <h3 class="product-name" data-id="${product.id}">${product.name}</h3>
       <p class="price">$${product.price}</p>
       <button data-id="${product.id}" data-name="${product.name}" data-price="${
@@ -249,7 +247,9 @@ function renderFilteredPage() {
 
     card.innerHTML = `
       ${product.salesStatus ? `<div class="sale-label">SALE</div>` : ""}
-      <img src="${product.imageUrl}" alt="${product.name}">
+      <img class="product-image" src="${product.imageUrl}" alt="${
+      product.name
+    }" data-id="${product.id}">
       <h3 class="product-name" data-id="${product.id}">${product.name}</h3>
       <p class="price">$${product.price}</p>
       <button data-id="${product.id}" data-name="${product.name}" data-price="${
@@ -348,13 +348,13 @@ function loadRightSideContent() {
   right.innerHTML = `
     <div class="right-search">
         <div class="search-wrapper">
-        <input type="text" placeholder="Search...">
-        <span class="search-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-        </span>
+          <input type="text" placeholder="Search...">
+          <span class="search-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+          </span>
         </div>
     </div>
 
@@ -390,7 +390,9 @@ function loadRightSideContent() {
     div.classList.add("best-item");
 
     div.innerHTML = `
-        <img src="${item.imageUrl}" alt="${item.name}">
+        <img class="product-image" src="${item.imageUrl}" alt="${
+      item.name
+    }" data-id="${item.id}">
         <div class="best-info">
             <span class="name top-set-name" data-id="${item.id}">${
       item.name

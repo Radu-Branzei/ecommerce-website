@@ -4,14 +4,6 @@ document.addEventListener("click", (event) => {
 
   const qty = parseInt(btn.dataset.qty) || 1;
 
-  console.log(qty);
-
-  console.log("sss");
-
-  console.log("Clicked");
-
-  console.log(btn.dataset);
-
   const product = {
     id: btn.dataset.id,
     name: btn.dataset.name,
@@ -39,121 +31,119 @@ async function openProductPage(productId) {
   let itemQuantity = 1;
 
   productPage.innerHTML = `
-  <div class="product-details">
-    <div class="product-image">
-      <img src="${product.imageUrl}" alt="${product.name}" />
-    </div>
-    <div class="product-info">
-      <h1 class="product-name">${product.name}</h1>
-      <div class="product-rating">
-        ${generateStars(product.rating)}
-        <p class="rating-value">(1 Clients Review)</p>
+    <div class="product-details">
+      <div class="product-image">
+        <img src="${product.imageUrl}" alt="${product.name}" />
       </div>
-
-      <p class="price">$${product.price}</p>
-
-      <p class="description">Crafted from durable materials, this suitcase is designed to withstand the rigors of travel while keeping your belongings safe and secure. Its lightweight construction ensures easy handling without compromising on strength.</p>
-      <p class="description">With a spacious interior and smart compartments, this suitcase makes packing organized and hassle-free. Its sleek design combines style and functionality, making it the perfect travel companion for any journey.</p>
-
-      <label for="product-size">Size</label>
-      <select id="product-size">
-        <option value="">Select size</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="S-L">S-L</option>
-        <option value="S, M, XL">S, M, XL</option>
-      </select>
-
-      <label for="product-color">Color</label>
-      <select id="product-color">
-        <option value="">Select color</option>
-        <option value="black">Black</option>
-        <option value="blue">Blue</option>
-        <option value="red">Red</option>
-        <option value="green">Green</option>
-        <option value="yellow">Yellow</option>
-        <option value="grey">Grey</option>
-        <option value="pink">Pink</option>
-      </select>
-
-      <label for="product-category">Category</label>
-      <select id="product-category">
-        <option value="">Select category</option>
-        <option value="carry-ons">Carry-Ons</option>
-        <option value="suitcases">Suitcases</option>
-        <option value="luggage sets">Luggage Sets</option>
-        <option value="kids' luggage">Kids' Luggage</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="product-lower-row">
-    <div class="lower-left">
-      <img src="${product.imageUrl}" class="small-img" />
-      <img src="${product.imageUrl}" class="small-img" />
-      <img src="${product.imageUrl}" class="small-img" />
-      <img src="${product.imageUrl}" class="small-img" />
-    </div>
-    <div class="lower-right">
-      <div class="purchase-row">
-        <div class="quantity-box">
-          <button class="qty-btn decrease">-</button>
-          <span class="qty">${itemQuantity}</span>
-          <button class="qty-btn increase">+</button>
+      <div class="product-info">
+        <h1 class="product-name">${product.name}</h1>
+        <div class="product-rating">
+          ${generateStars(product.rating)}
+          <p class="rating-value">(1 Clients Review)</p>
         </div>
-        <button 
-  class="btn btn-primary add-to-cart-btn"
-  data-id="${product.id}"
-  data-name="${product.name}"
-  data-price="${product.price}"
-  data-image="${product.imageUrl}">
-  Add To Cart
-</button>
-      </div>
-      <div class="payment-row">
-        <span>Payment:</span>
-        <img src="/assets/images/product-details-images/visa.png" alt="Visa" class="payment-logo">
-        <img src="/assets/images/product-details-images/amex.png" alt="Amex" class="payment-logo">
-        <img src="/assets/images/product-details-images/mastercard.png" alt="Mastercard" class="payment-logo">
-        <img src="/assets/images/product-details-images/paypal.png" alt="PayPal" class="payment-logo">
+
+        <p class="price">$${product.price}</p>
+
+        <p class="description">Crafted from durable materials, this suitcase is designed to withstand the rigors of travel while keeping your belongings safe and secure. Its lightweight construction ensures easy handling without compromising on strength.</p>
+        <p class="description">With a spacious interior and smart compartments, this suitcase makes packing organized and hassle-free. Its sleek design combines style and functionality, making it the perfect travel companion for any journey.</p>
+
+        <label for="product-size">Size</label>
+        <select id="product-size">
+          <option value="">Select size</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="S-L">S-L</option>
+          <option value="S, M, XL">S, M, XL</option>
+        </select>
+
+        <label for="product-color">Color</label>
+        <select id="product-color">
+          <option value="">Select color</option>
+          <option value="black">Black</option>
+          <option value="blue">Blue</option>
+          <option value="red">Red</option>
+          <option value="green">Green</option>
+          <option value="yellow">Yellow</option>
+          <option value="grey">Grey</option>
+          <option value="pink">Pink</option>
+        </select>
+
+        <label for="product-category">Category</label>
+        <select id="product-category">
+          <option value="">Select category</option>
+          <option value="carry-ons">Carry-Ons</option>
+          <option value="suitcases">Suitcases</option>
+          <option value="luggage sets">Luggage Sets</option>
+          <option value="kids' luggage">Kids' Luggage</option>
+        </select>
       </div>
     </div>
-  </div>
-  <div class="product-tabs">
-  <div class="tabs-menu">
-    <span class="tab-option active" data-tab="details">Details</span>
-    <span class="tab-option" data-tab="reviews">Reviews</span>
-    <span class="tab-option" data-tab="shipping">Shipping Policy</span>
-  </div>
 
-  <div class="tab-content" id="tab-content">
-    <div class="details-content">
-      <p>
-        This suitcase is engineered with premium materials to ensure durability during all forms of travel. 
-        Its scratch-resistant exterior and reinforced edges help protect your belongings.
-      </p>
-      <p>
-        Inside, the well-organized compartments and elastic straps keep your items neatly secured. 
-        Designed for comfort and practicality, it is an excellent choice for both short trips and extended journeys.
-      </p>
-      <p>
-        With its blend of elegance and functionality, this suitcase complements any travel style while offering exceptional reliability.
-      </p>
+    <div class="product-lower-row">
+      <div class="lower-left">
+        <img src="${product.imageUrl}" class="small-img" />
+        <img src="${product.imageUrl}" class="small-img" />
+        <img src="${product.imageUrl}" class="small-img" />
+        <img src="${product.imageUrl}" class="small-img" />
+      </div>
+      <div class="lower-right">
+        <div class="purchase-row">
+          <div class="quantity-box">
+            <button class="qty-btn decrease">-</button>
+            <span class="qty">${itemQuantity}</span>
+            <button class="qty-btn increase">+</button>
+          </div>
+          <button 
+            class="btn btn-primary add-to-cart-btn"
+            data-id="${product.id}"
+            data-name="${product.name}"
+            data-price="${product.price}"
+            data-image="${product.imageUrl}">
+            Add To Cart
+          </button>
+        </div>
+        <div class="payment-row">
+          <span>Payment:</span>
+          <img src="/assets/images/product-details-images/visa.png" alt="Visa" class="payment-logo">
+          <img src="/assets/images/product-details-images/amex.png" alt="Amex" class="payment-logo">
+          <img src="/assets/images/product-details-images/mastercard.png" alt="Mastercard" class="payment-logo">
+          <img src="/assets/images/product-details-images/paypal.png" alt="PayPal" class="payment-logo">
+        </div>
+      </div>
     </div>
-  </div>
-</div>
+    <div class="product-tabs">
+      <div class="tabs-menu">
+        <span class="tab-option active" data-tab="details">Details</span>
+        <span class="tab-option" data-tab="reviews">Reviews</span>
+        <span class="tab-option" data-tab="shipping">Shipping Policy</span>
+      </div>
 
-  <div class="you-may-also-like">
-  <div class="ymal-container">
-    <h2>You May Also Like</h2>
-    <div class="ymal-items"></div>
-  </div>
-</div>
+      <div class="tab-content" id="tab-content">
+        <div class="details-content">
+          <p>
+            This suitcase is engineered with premium materials to ensure durability during all forms of travel. 
+            Its scratch-resistant exterior and reinforced edges help protect your belongings.
+          </p>
+          <p>
+            Inside, the well-organized compartments and elastic straps keep your items neatly secured. 
+            Designed for comfort and practicality, it is an excellent choice for both short trips and extended journeys.
+          </p>
+          <p>
+            With its blend of elegance and functionality, this suitcase complements any travel style while offering exceptional reliability.
+          </p>
+        </div>
+      </div>
+    </div>
 
-
-`;
+    <div class="you-may-also-like">
+      <div class="ymal-container">
+        <h2>You May Also Like</h2>
+        <div class="ymal-items"></div>
+      </div>
+    </div>
+  `;
 
   fetch("/assets/data.json")
     .then((res) => res.json())
@@ -163,7 +153,6 @@ async function openProductPage(productId) {
       );
 
       const randomFour = matches.sort(() => Math.random() - 0.5).slice(0, 4);
-
       const container = document.querySelector(".ymal-items");
 
       randomFour.forEach((item) => {
@@ -171,23 +160,23 @@ async function openProductPage(productId) {
         card.classList.add("product-item");
 
         card.innerHTML = `
-      ${item.salesStatus ? `<div class="sale-label">SALE</div>` : ""}
-      <img src="${item.imageUrl}" alt="${item.name}">
-      <h3 class="product-name" data-id="${item.id}">${item.name}</h3>
-      <p class="price">$${item.price}</p>
-      <button data-id="${item.id}" data-name="${item.name}" data-price="${
+          ${item.salesStatus ? `<div class="sale-label">SALE</div>` : ""}
+          <img src="${item.imageUrl}" alt="${item.name}">
+          <h3 class="product-name" data-id="${item.id}">${item.name}</h3>
+          <p class="price">$${item.price}</p>
+          <button data-id="${item.id}" data-name="${item.name}" data-price="${
           item.price
         }" data-image="${
           item.imageUrl
         }" class="add-to-cart-btn">Add To Cart</button>
-    `;
+        `;
         container.appendChild(card);
       });
     });
 
   main.appendChild(productPage);
 
-  setupTabs();
+  setupTabs(product);
 
   const minusBtn = document.querySelector(".qty-btn.decrease");
   const plusBtn = document.querySelector(".qty-btn.increase");
@@ -236,7 +225,7 @@ function setupStarRating(stars) {
   });
 }
 
-function setupTabs() {
+function setupTabs(product) {
   const tabs = document.querySelectorAll(".tab-option");
   const content = document.getElementById("tab-content");
 
@@ -266,99 +255,142 @@ function setupTabs() {
 
       if (type === "reviews") {
         content.innerHTML = `
-    <div class="reviews-section">
+          <div class="reviews-section">
+            <div class="reviews-left">
+              <h3>1 review for ${product.name}</h3>
 
-      <div class="reviews-left">
-  <h3>1 review for name</h3>
+              <div class="review-card">
+                <img
+                  src="/assets/images/client-review-img.png"
+                  alt="Client Img"
+                  class="review-avatar"
+                />
 
-  <div class="review-card">
-    <img src="/assets/images/client-review-img.png" alt="Client Img" class="review-avatar">
+                <div class="review-info">
+                  <div class="review-row-1">
+                    <span class="user-name">Ella Harper</span>
+                    <span class="review-date">/June 21, 2025</span>
+                    <span class="review-stars"> ${generateStars(5)} </span>
+                  </div>
 
-    <div class="review-info">
-      <div class="review-row-1">
-        <span class="user-name">Ella Harper</span>
-        <span class="review-date">/June 21, 2025</span>
-        <span class="review-stars">
-                ${generateStars(5)}
-              </span>
-      </div>
+                  <p class="review-text">
+                    This product exceeded my expectations! Build quality is amazing
+                    and delivery was super quick. Highly recommend!
+                  </p>
+                </div>
+              </div>
+            </div>
 
-      <p class="review-text">
-        This product exceeded my expectations! Build quality is amazing 
-        and delivery was super quick. Highly recommend!
-      </p>
-    </div>
-  </div>
-</div>
+            <div class="reviews-right">
+              <h3>Add Review</h3>
+              <p>
+                Your email address won't be shared with anybody. Required fields have
+                the symbol <span>*</span>
+              </p>
 
+              <div class="rating-row">
+                <span>Rate Product</span>
+                <div class="star-rating" id="starRating">
+                  <span data-star="1">☆</span>
+                  <span data-star="2">☆</span>
+                  <span data-star="3">☆</span>
+                  <span data-star="4">☆</span>
+                  <span data-star="5">☆</span>
+                </div>
+              </div>
 
-      <div class="reviews-right">
+              <div class="form">
+                <div class="form-group">
+                  <textarea
+                    id="reviewText"
+                    class="review-textarea"
+                    placeholder="Your Review*"
+                  ></textarea>
+                </div>
 
-  <h3>Add Review</h3>
-  <p>Your email address won't be shared with anybody. Required fields have the symbol <span>*</span></p>
+                <div class="review-input-row">
+                  <div class="form-group">
+                    <input type="text" id="reviewName" placeholder="Your Name*" />
+                  </div>
+                  <div class="form-group">
+                    <input type="email" id="reviewEmail" placeholder="Your Email*" />
+                  </div>
+                </div>
 
-  <div class="rating-row">
-    <span>Rate Product</span>
-    <div class="star-rating" id="starRating">
-      <span data-star="1">☆</span>
-      <span data-star="2">☆</span>
-      <span data-star="3">☆</span>
-      <span data-star="4">☆</span>
-      <span data-star="5">☆</span>
-    </div>
-  </div>
+                <div class="remember-row form-group">
+                  <input type="checkbox" id="rememberMe" />
+                  <label for="rememberMe"
+                    >Save my name, email, and website in this browser for when I leave
+                    another comment.</label
+                  >
+                </div>
+              </div>
 
-  <div class="form">
+              <div class="send-row">
+                <button id="sendReviewBtn" class="btn btn-primary">Send</button>
+                <span id="successMsg" class="success-message">Review submitted!</span>
+              </div>
+            </div>
+          </div>
+        `;
 
-    <div class="form-group">
-      <textarea id="reviewText" class="review-textarea" placeholder="Your Review*"></textarea>
-    </div>
-
-    <div class="review-input-row">
-      <div class="form-group">
-        <input type="text" id="reviewName" placeholder="Your Name*">
-      </div>
-      <div class="form-group">
-        <input type="email" id="reviewEmail" placeholder="Your Email*">
-      </div>
-    </div>
-
-    <div class="remember-row form-group">
-      <input type="checkbox" id="rememberMe">
-      <label for="rememberMe">Save my name, email, and website in this browser for when I.</label>
-    </div>
-
-  </div>
-
-  <div class="send-row">
-    <button id="sendReviewBtn" class="btn btn-primary">Send</button>
-    <span id="successMsg" class="success-message">Review submitted!</span>
-  </div>
-
-</div>
-
-
-    </div>
-  `;
-
-        let selectedRating = 0;
         const stars = document.querySelectorAll("#starRating span");
-        const getSelectedRating = setupStarRating(stars);
+        setupStarRating(stars);
 
         document
           .getElementById("sendReviewBtn")
           .addEventListener("click", () => {
-            const selectedRating = getSelectedRating();
-            const text = document.getElementById("reviewText").value.trim();
-            const name = document.getElementById("reviewName").value.trim();
-            const email = document.getElementById("reviewEmail").value.trim();
+            const textEl = document.getElementById("reviewText");
+            const nameEl = document.getElementById("reviewName");
+            const emailEl = document.getElementById("reviewEmail");
             const msg = document.getElementById("successMsg");
 
-            if (!text || !name || !email || selectedRating == 0) {
-              alert("Please fill all fields and choose a rating.");
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            [textEl, nameEl, emailEl].forEach((input) => {
+              input.addEventListener("input", () => {
+                input.style.border = "1px solid #ccc";
+                msg.textContent = "";
+                msg.style.display = "none";
+              });
+            });
+
+            const textVal = textEl.value.trim();
+            const nameVal = nameEl.value.trim();
+            const emailVal = emailEl.value.trim();
+
+            let isValid = true;
+
+            if (!textVal) {
+              textEl.style.border = "2px solid #b92770";
+              isValid = false;
+            }
+            if (!nameVal) {
+              nameEl.style.border = "2px solid #b92770";
+              isValid = false;
+            }
+            if (!emailVal) {
+              emailEl.style.border = "2px solid #b92770";
+              isValid = false;
+            }
+
+            if (!isValid) {
+              msg.textContent = "Please fill out all fields.";
+              msg.style.color = "red";
+              msg.style.display = "inline";
               return;
             }
 
+            if (!emailRegex.test(emailVal)) {
+              emailEl.style.border = "2px solid #b92770";
+              msg.textContent = "Please enter a valid email.";
+              msg.style.color = "red";
+              msg.style.display = "inline";
+              return;
+            }
+
+            msg.textContent = "Review submitted!";
+            msg.style.color = "green";
             msg.style.display = "inline";
           });
       }

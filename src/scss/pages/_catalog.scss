@@ -4,11 +4,11 @@
 
 .catalog-page {
   width: vars.$full-width;
-  padding: vars.$space-xxl 0;
   font-family: fonts.$logo-font-family;
 
   .catalog-container {
     width: vars.$container-width;
+    padding: vars.$space-xxl 0;
     margin: 0 auto;
     display: flex;
     gap: vars.$space-xl;
@@ -253,9 +253,8 @@
           justify-content: flex-start;
           height: vars.$full-height;
 
-          input {
-            height: vars.$input-small-size;
-            width: vars.$input-small-size;
+          input[type="checkbox"] {
+            @include checkbox-style;
           }
 
           :hover {

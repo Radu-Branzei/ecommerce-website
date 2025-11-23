@@ -130,20 +130,19 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
 
             <div class="contact-icons">
-  <div class="contact-item">
-    <i class="fa-regular fa-phone"></i><span>Phone: (+63) 236 6322</span>
-  </div>
-  <div class="contact-item">
-    <i class="fa-regular fa-envelope"></i><span>public@news.com</span>
-  </div>
-  <div class="contact-item">
-    <i class="fa-regular fa-clock"></i><span>Mon - Fri: 10am - 6pm <br />Sat - Sun: 10am - 6pm</span>
-  </div>
-  <div class="contact-item">
-    <i class="fa-regular fa-location-dot"></i><span>639 Jade Valley, Washington DC</span>
-  </div>
-</div>
-
+              <div class="contact-item">
+                <i class="fa-regular fa-phone"></i><span>Phone: (+63) 236 6322</span>
+              </div>
+              <div class="contact-item">
+                <i class="fa-regular fa-envelope"></i><span>public@news.com</span>
+              </div>
+              <div class="contact-item">
+                <i class="fa-regular fa-clock"></i><span>Mon - Fri: 10am - 6pm <br />Sat - Sun: 10am - 6pm</span>
+              </div>
+              <div class="contact-item">
+                <i class="fa-regular fa-location-dot"></i><span>639 Jade Valley, Washington DC</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -165,44 +164,39 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const loginModal = `
-  <div class="login-modal" id="login-modal">
-  <div class="login-box">
+    <div class="login-modal" id="login-modal">
+      <div class="login-box">
 
-    <form id="login-form" class="form" novalidate>
-      
-      <div class="form-group">
-        <label for="login-email">Email Address <span>*</span></label>
-        <input type="email" id="login-email" placeholder="Email" required />
-        <p class="error-message" id="login-email-error"></p>
+        <form id="login-form" class="form" novalidate>
+          <div class="form-group">
+            <label for="login-email">Email Address <span>*</span></label>
+            <input type="email" id="login-email" placeholder="Email" required />
+            <p class="error-message" id="login-email-error"></p>
+          </div>
+          <div class="form-group password-group">
+            <label for="login-password">Password <span>*</span></label>
+            <div class="password-wrapper">
+              <input type="password" id="login-password" placeholder="Password" required />
+                <span class="toggle-password" aria-label="Show/Hide Password">
+                  <i class="fa-solid fa-eye"></i>
+                </span>
+            </div>
+            <p class="error-message" id="login-password-error"></p>
+          </div>
+
+          <div class="login-options">
+            <label class="remember-me">
+              <input type="checkbox" id="login-remember" />
+              <p>Remember me</p>
+            </label>
+
+            <a href="#" class="forgot-password">Forgot Your Password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary login-btn">Log In</button>
+        </form>
       </div>
-
-      <div class="form-group password-group">
-  <label for="login-password">Password <span>*</span></label>
-  <div class="password-wrapper">
-    <input type="password" id="login-password" placeholder="Password" required />
-    <span class="toggle-password" aria-label="Show/Hide Password">
-      <i class="fa-solid fa-eye"></i>
-    </span>
   </div>
-  <p class="error-message" id="login-password-error"></p>
-</div>
-
-      <div class="login-options">
-        <label class="remember-me">
-          <input type="checkbox" id="login-remember" />
-          <p>Remember me</p>
-        </label>
-
-        <a href="#" class="forgot-password">Forgot Your Password?</a>
-      </div>
-
-      <button type="submit" class="btn btn-primary login-btn">Log In</button>
-
-    </form>
-  </div>
-</div>
-
-
   `;
     document.body.insertAdjacentHTML("beforeend", loginModal);
 
@@ -317,7 +311,9 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 document.addEventListener("click", (e) => {
-  const nameEl = e.target.closest(".product-name, .top-set-name");
+  const nameEl = e.target.closest(
+    ".product-name, .top-set-name, .product-image"
+  );
   if (!nameEl) return;
 
   const id = nameEl.dataset.id;
@@ -325,21 +321,21 @@ document.addEventListener("click", (e) => {
 });
 
 window.bannerSection = `
-<section class="site-banner">
-  <div class="banner-background">
-    <div class="banner-content container">
-      <div class="banner-left">
-        <h1>50%</h1>
-        <p>Curabitur vulputate arcu odio, ac facilisis diam.</p>
-      </div>
-      <div class="banner-right">
-        <h2>Offer Of The Month</h2>
-        <p>Curabitur vulputate arcu odio, ac facilisis diam accumsan ut. Ut imperdiet et leo in vulputate.</p>
-        <button class="btn btn-primary get-offer-btn">Get Offer Today</button>
+  <section class="site-banner">
+    <div class="banner-background">
+      <div class="banner-content container">
+        <div class="banner-left">
+          <h1>50%</h1>
+          <p>Curabitur vulputate arcu odio, ac facilisis diam.</p>
+        </div>
+        <div class="banner-right">
+          <h2>Offer Of The Month</h2>
+          <p>Curabitur vulputate arcu odio, ac facilisis diam accumsan ut. Ut imperdiet et leo in vulputate.</p>
+          <button class="btn btn-primary get-offer-btn">Get Offer Today</button>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 `;
 
 function generateStars(rating) {

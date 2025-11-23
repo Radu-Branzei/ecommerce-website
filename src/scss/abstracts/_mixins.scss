@@ -86,3 +86,13 @@
   color: vars.$color-light-text;
   cursor: pointer;
 }
+
+@mixin checkbox-style {
+  width: vars.$checkbox-size;
+  height: vars.$checkbox-size;
+  border: vars.$border-width-lg solid vars.$color-border;
+  border-radius: 0;
+  cursor: pointer;
+  position: relative;
+  margin: 0;
+}

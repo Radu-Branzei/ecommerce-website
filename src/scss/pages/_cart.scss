@@ -101,11 +101,20 @@
         width: vars.$standard-img-size;
         height: vars.$standard-img-size;
         object-fit: vars.$image-cover;
+
+        &:hover {
+          cursor: pointer;
+        }
       }
 
       .name-col {
         justify-content: center;
+        text-align: center;
         font-weight: vars.$fw-medium-bold;
+
+        &:hover {
+          cursor: pointer;
+        }
       }
 
       .price-col,

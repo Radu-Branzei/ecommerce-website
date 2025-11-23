@@ -33,7 +33,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       itemEl.classList.add("product-item");
       itemEl.innerHTML = `
       ${product.salesStatus ? `<div class="sale-label">SALE</div>` : ""}
-      <img src="${product.imageUrl}" alt="${product.name}" />
+      <img class="product-image" src="${product.imageUrl}" alt="${
+        product.name
+      }" data-id="${product.id}">
       <h3 class="product-name" data-id="${product.id}">${product.name}</h3>
       <p class="price">$${product.price}</p>
       <button data-id="${product.id}" data-name="${product.name}" data-price="${
@@ -68,5 +70,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       "afterend",
       window.bannerSection
     );
+  }
+
+  const viewAllItemsBtn = document.querySelector(".view-all-items-btn");
+  if (viewAllItemsBtn) {
+    viewAllItemsBtn.addEventListener("click", () => {
+      window.location.href = "/html/catalog.html";
+    });
   }
 });

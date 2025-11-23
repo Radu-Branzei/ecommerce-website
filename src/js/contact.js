@@ -2,12 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector(".contact-form");
   if (!form) return;
 
-  console.log("Contact form script loaded");
-
   const inputs = form.querySelectorAll("input, textarea");
-
-  console.log("Form inputs found:", inputs);
-
   const messageContainer = form.querySelector(".form-message");
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

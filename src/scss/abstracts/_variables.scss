@@ -55,14 +55,11 @@ $border-radius-md: 8px;
 $border-radius-lg: 12px;
 $border-width: 1px;
 $border-width-md: 2px;
+$border-width-lg: 3px;
 
 $image-default-width: 100%;
 $image-default-height: auto;
 $image-cover: cover;
-
-$card-gap: $space-sm;
-$card-padding: $space-sm;
-$card-radius: $border-radius-md;
 
 $btn-padding-xs: 0.5rem 1rem;
 $btn-padding-sm: 0.75rem 1.5rem;
@@ -70,6 +67,8 @@ $btn-padding-lg: 1rem 2rem;
 $btn-border-radius: $border-radius-md;
 $btn-font-size: $fs-base;
 
+$checkbox-size: 18px;
+$cart-icon-size: 18px;
 $icon-img-size: 30px;
 $feature-img-size: 60px;
 $profile-img-size: 80px;

@@ -1,8 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   if (!document.querySelector(".cart-page")) return;
 
-  console.log("CART PAGE");
-
   const cartContainer = document.querySelector(".cart-container");
   const continueBtn = document.querySelector(".continue-shopping");
   const clearCartBtn = document.querySelector(".clear-cart");
@@ -22,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     saveCart([]);
     renderCart();
     updateCartFooter();
-    alert("Checkout complete! Your cart has been cleared.");
+    alert("Thank you for your purchase.");
   });
 
   function renderCart() {
@@ -62,9 +60,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       row.innerHTML = `
         <div class="cart-col image-col">
-          <img src="${item.image}" alt="${item.name}" />
+          <img class="product-image" src="${item.image}" alt="${item.name}" data-id="${item.id}"/>
         </div>
-        <div class="cart-col name-col">${item.name}</div>
+        <div class="product-name cart-col name-col" data-id="${item.id}">${item.name}</div>
         <div class="cart-col price-col">$${item.price}</div>
         <div class="cart-col quantity-col">
           <button class="qty-btn decrease">-</button>

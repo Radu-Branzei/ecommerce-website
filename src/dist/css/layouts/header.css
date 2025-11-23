@@ -313,6 +313,7 @@
   border-radius: 0;
   cursor: pointer;
   position: relative;
+  margin: 0;
 }
 .login-modal .login-box form .login-options .forgot-password {
   font-size: 0.9rem;
