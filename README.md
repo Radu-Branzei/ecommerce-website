@@ -1,10 +1,14 @@
 # Project template
 
+The project uses sass scripts to compile all .scss files to .css.
+
+To compile them once, you can run 'npm run sass'. To update the website in real time as we make changes to any .scss file, you can either run 'npm run sass:watch' and open the project manually/with Live Server, or just launch the project.
+
 # Project Launch Instructions
 
 ## 1. Navigate to the Project Directory
 
-Make sure you are in the correct directory. All commands must be run from: '/fundamentals-project-template'
+Make sure you are in the correct directory. **All** commands must be run from: '/fundamentals-project-template'
 
 ## 2. Install Dependencies
 
