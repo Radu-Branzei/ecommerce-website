@@ -1,5 +1,7 @@
 # Project template
 
+**Important note:** This is the final project of the EPAM Frontend Program
+
 The project uses sass scripts to compile all .scss files to .css.
 
 To compile them once, you can run 'npm run sass'. To update the website in real time as we make changes to any .scss file, you can either run 'npm run sass:watch' and open the project manually/with Live Server, or just launch the project.
@@ -8,7 +10,7 @@ To compile them once, you can run 'npm run sass'. To update the website in real 
 
 ## 1. Navigate to the Project Directory
 
-Make sure you are in the correct directory. **All** commands must be run from: '/fundamentals-project-template'.
+Make sure you are in the correct directory. **All** commands must be run from: '/ecommerce-website'.
 
 ## 2. Install Dependencies
 
@@ -35,5 +37,3 @@ The project has been tested and works well across multiple browsers, although fo
 "serve": "live-server ./src --port=5500 --open=index.html --watch=. --browser=yourdesiredbrowser"
 
 Where **yourdesiredbrowser** is replaced by the respective browser's code (firefox, chrome, msedge, safari, opera). Careful as it is case-sensitive.
-
-**Checklist score: 55 / 64**

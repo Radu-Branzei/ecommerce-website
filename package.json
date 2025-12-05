@@ -1,18 +1,12 @@
 {
-  "name": "project-template",
+  "name": "ecommerce-website",
   "version": "1.0.0",
-  "description": "Capstone Project Template ",
-  "repository": {
-    "type": "git",
-    "url": "https://autocode.git.epam.com/campus_javascript/capstone-project/project-template.git"
-  },
+  "description": "ECommerce Website",
   "license": "ISC",
   "author": "Brânzei Andrei-Radu",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "echo \"Dummy build script required for Autocode Compile\"",
     "sass": "sass ./src/scss:./src/dist/css",
     "sass:watch": "sass --watch ./src/scss:./src/dist/css",
     "serve": "live-server ./src --port=5500 --open=index.html --watch=.",
